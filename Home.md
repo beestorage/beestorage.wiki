@@ -36,6 +36,7 @@ $ sudo docker network create --attachable -d overlay mongoIMG
 
 </br>
 #### Deploy ระบบลง Docker Swarm ด้วยคำสั่ง
+
 ```
 $ sudo docker stack deploy -c /mnt/
 ```
