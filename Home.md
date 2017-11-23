@@ -33,7 +33,12 @@ $ sudo git clone https://github.com/beestorage/beestorage-swarm.git /mnt/
 ```
 $ sudo docker network create --attachable -d overlay mongoIMG
 ```
-
+ในที่นี้ จำเป็นต้องใช้ swarm 2 เครื่อง ที่กำหนด role ไว้ดังนี้
+```
+$ docker node update --label-add mongo.role=router1 prod-mongos-1
+$ docker node update --label-add mongo.role=shard1n1 prod-mongos-2
+```
+รูปแบบคำสั่งคือ `docker node update --label-add mongo.role="ชื่อ Role จะผูกกับที่ config ใน composefile" "ชื่อ hostname ของเครื่อง node"`
 </br>
 #### Deploy ระบบลง Docker Swarm ด้วยคำสั่ง
 
@@ -41,6 +46,23 @@ $ sudo docker network create --attachable -d overlay mongoIMG
 $ sudo docker stack deploy -c /mnt/
 ```
 
+สามารถลองตรวจสอบโดยใช้คำสั่ง
+```
+$ sudo docker stack ls
+NAME                SERVICES
+mongoimg            3
+thumapi             2
+
+$ sudo docker service ls
+ID                  NAME                MODE                REPLICAS            IMAGE                               PORTS
+oijp4elmjx81        mongoimg_config1    replicated          1/1                 mongo:3.4
+lksk31wk7fil        mongoimg_router1    replicated          1/1                 mongo:3.4                           *:27081->27081/tcp
+jticxshfdu3o        mongoimg_shard1n1   replicated          1/1                 mongo:3.4                           *:8001->27020/tcp
+7d8vpsjkal61        thumapi_nginx       replicated          1/1                 nginx:latest                        *:8123->80/tcp
+gayzp6np1kha        thumapi_thumbor1    replicated          2/2                 lionants02/thumbormongodocker:1.3   *:8000->8000/tcp
+```
+
+sudo docker stack ls
 [thumbor-url]: https://thumbor.readthedocs.io
 [thumbor-filter-url]: https://thumbor.readthedocs.io/en/latest/filters.html
 [thumbor-library-url]: https://thumbor.readthedocs.io/en/latest/libraries.html?highlight=library
