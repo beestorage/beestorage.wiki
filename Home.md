@@ -43,8 +43,8 @@ $ docker node update --label-add mongo.role=shard1n1 prod-mongos-2
 #### Deploy ระบบลง Docker Swarm ด้วยคำสั่ง
 
 ```
-$ sudo docker stack deploy -c /mnt/beestorage-swarm/docker-swarm-dbmongo-compose.yml thumapi
 $ sudo docker stack deploy -c /mnt/beestorage-swarm/docker-swarm-dbmongo-compose.yml mongoimg
+$ sudo docker stack deploy -c /mnt/beestorage-swarm/docker-swarm-Front-compose.yml thumapi
 ```
 
 สามารถลองตรวจสอบโดยใช้คำสั่ง
