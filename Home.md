@@ -6,12 +6,12 @@
 - ใช้ **[nginx][nginx-url]** ที่มีความยืดหยุ่นในการจัดการระบบแคช และ ระบบการเชื่อมต่อคั่นไว้ ก่อนออกสู่ระบบภายนอกอีกชั้น  
 - ระบบการจัดเก็บไฟล์ หลังบ้านเป็น **[mongodb GridFS][mongo-gridfs-url]** ที่มีความสามารถเด่นเรื่องการ **สเกล** และความคง **ทนต่อระบบล่มได้สูง**
 สามารถ เพิ่มขนาดเพิ่มเครื่อง เวลาระบบโต ภายหลังได้
+- ระบบทั้งหมดอยู่บน **Docker Swarm** ติดตั้งจัดการได้ง่ายเพียงไม่กี่บรรทัด
 ---
 ### ความต้องการของระบบ
-**BeeStorage** พัฒนาให้สามารถ **deploy บน docker swarm** ซึ่งสามารถจัดการได้ง่ายเพียงไม่กี่บรรทัด ก็สามารถใช้ระบบของเราได้แล้ว เครื่องใครที่มี **docker** อยู่แล้วก็เพียงติดตั้ง **swarm** เพิ่มเข้าไป
-
+**BeeStorage** พัฒนาให้สามารถ **deploy บน Docker Swarm** ซึ่งสามารถจัดการได้ง่ายเพียงไม่กี่บรรทัด ก็สามารถใช้ระบบของเราได้แล้ว เครื่องใครที่[ติดตั้ง **docker**][docker-install-url] อยู่แล้วก็เพียง[ติดตั้ง **swarm**][docker-swarm-url] เพิ่มเข้าไป หรือ ใช้ผ่าน [Docker Machine][docker-machine-url] ได้เหมือนกัน
 ---
-
+### การติดตั้ง
 
 
 
@@ -29,3 +29,7 @@
 [mongo-url]: https://www.mongodb.com/
 [mongo-shard-url]: https://docs.mongodb.com/manual/sharding/
 [nginx-url]: https://www.nginx.com/
+
+[docker-install-url]: https://docs.docker.com/engine/installation/
+[docker-swarm-url]: https://docs.docker.com/engine/swarm/swarm-tutorial/
+[docker-machine-url]: https://docs.docker.com/machine/get-started/#create-a-machine
