@@ -25,17 +25,20 @@ $ sudo git clone https://github.com/beestorage/beestorage-swarm.git /mnt/
 ---
 #### 2. สั่ง Deploy ผ่าน `$ sudo docker stack deploy......`
 การ deploy beestorage จำเป็นต้องใช้ Swarm overlay network 2 ตัวคือ  
-* thumborapi  
-  เพิ่มโดยใช้คำสั่ง ```
+* thumborapi เพิ่มโดยใช้คำสั่ง
+  ```
   $ sudo docker network create --attachable -d overlay thumborapi
   ```
-* mongoIMG  
-เพิ่มโดยใช้คำสั่ง ```
+* mongoIMG เพิ่มโดยใช้คำสั่ง
+```
 $ sudo docker network create --attachable -d overlay mongoIMG
 ```
 
+</br>
 #### Deploy ระบบลง Docker Swarm ด้วยคำสั่ง
-#### `$ sudo docker stack deploy -c /mnt/`
+```
+$ sudo docker stack deploy -c /mnt/
+```
 
 [thumbor-url]: https://thumbor.readthedocs.io
 [thumbor-filter-url]: https://thumbor.readthedocs.io/en/latest/filters.html
