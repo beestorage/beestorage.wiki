@@ -30,9 +30,22 @@ $ sudo git clone https://github.com/beestorage/beestorage-swarm.git /mnt/
   $ sudo docker network create --attachable -d overlay thumborapi
   ```
 * mongoIMG เพิ่มโดยใช้คำสั่ง
+  ```
+  $ sudo docker network create --attachable -d overlay mongoIMG
+  ```
+ตรวจสอบได้โดยใช้คำสั่ง `$ sudo docker network ls`
 ```
-$ sudo docker network create --attachable -d overlay mongoIMG
+$ sudo docker network ls
+NETWORK ID         NAME                DRIVER           SCOPE
+9244fa98d963       bridge              bridge           local
+6a58b889446c       docker_gwbridge     bridge           local
+4c6a631c6f1f       host                host             local
+zvdpwcbkiuwu       ingress             overlay          swarm
+mqvo332xtwxo       mongoIMG            overlay          swarm
+874a55835152       none                null             local
+itm1618bzv22       thumborapi          overlay          swarm
 ```
+
 ในที่นี้ จำเป็นต้องใช้ swarm 2 เครื่อง ที่กำหนด role ไว้ดังนี้
 ```
 $ docker node update --label-add mongo.role=router1 prod-mongos-1
