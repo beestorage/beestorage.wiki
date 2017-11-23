@@ -43,7 +43,8 @@ $ docker node update --label-add mongo.role=shard1n1 prod-mongos-2
 #### Deploy ระบบลง Docker Swarm ด้วยคำสั่ง
 
 ```
-$ sudo docker stack deploy -c /mnt/
+$ sudo docker stack deploy -c /mnt/beestorage-swarm/docker-swarm-dbmongo-compose.yml thumapi
+$ sudo docker stack deploy -c /mnt/beestorage-swarm/docker-swarm-dbmongo-compose.yml mongoimg
 ```
 
 สามารถลองตรวจสอบโดยใช้คำสั่ง
@@ -61,8 +62,6 @@ jticxshfdu3o        mongoimg_shard1n1   replicated          1/1                 
 7d8vpsjkal61        thumapi_nginx       replicated          1/1                 nginx:latest                        *:8123->80/tcp
 gayzp6np1kha        thumapi_thumbor1    replicated          2/2                 lionants02/thumbormongodocker:1.3   *:8000->8000/tcp
 ```
-
-sudo docker stack ls
 
 [thumbor-url]: https://thumbor.readthedocs.io
 [thumbor-filter-url]: https://thumbor.readthedocs.io/en/latest/filters.html
