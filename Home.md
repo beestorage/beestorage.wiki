@@ -63,6 +63,7 @@ gayzp6np1kha        thumapi_thumbor1    replicated          2/2                 
 ```
 
 sudo docker stack ls
+
 [thumbor-url]: https://thumbor.readthedocs.io
 [thumbor-filter-url]: https://thumbor.readthedocs.io/en/latest/filters.html
 [thumbor-library-url]: https://thumbor.readthedocs.io/en/latest/libraries.html?highlight=library
@@ -70,7 +71,6 @@ sudo docker stack ls
 [mongo-url]: https://www.mongodb.com/
 [mongo-shard-url]: https://docs.mongodb.com/manual/sharding/
 [nginx-url]: https://www.nginx.com/
-
 [docker-install-url]: https://docs.docker.com/engine/installation/
 [docker-swarm-url]: https://docs.docker.com/engine/swarm/swarm-tutorial/
 [docker-machine-url]: https://docs.docker.com/machine/get-started/#create-a-machine
