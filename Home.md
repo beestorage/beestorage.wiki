@@ -9,19 +9,33 @@
 - ระบบทั้งหมดอยู่บน **Docker Swarm** ติดตั้งจัดการได้ง่ายเพียงไม่กี่บรรทัด
 ---
 ### ความต้องการของระบบ
-**BeeStorage** พัฒนาให้สามารถ **deploy บน Docker Swarm** ซึ่งสามารถจัดการได้ง่ายเพียงไม่กี่บรรทัด ก็สามารถใช้ระบบของเราได้แล้ว เครื่องใครที่[ติดตั้ง **docker**][docker-install-url] อยู่แล้วก็เพียง[ติดตั้ง **swarm**][docker-swarm-url] เพิ่มเข้าไป หรือ ใช้ผ่าน [Docker Machine][docker-machine-url] ได้เหมือนกัน
+**BeeStorage** พัฒนาให้สามารถ **deploy บน Docker Swarm** ซึ่งสามารถจัดการได้ง่ายเพียงไม่กี่บรรทัด ก็สามารถใช้ระบบของเราได้แล้ว เครื่องที่[ติดตั้ง **docker**][docker-install-url] อยู่แล้วก็เพียง[ติดตั้ง **swarm**][docker-swarm-url] เพิ่มเข้าไป หรือ ใช้ผ่าน **[Docker Machine][docker-machine-url]** ได้เหมือนกัน
 
 ---
-### การติดตั้ง
+### การติดตั้งและใช้งาน
+1. Clone source code จาก Github
+2. สั่ง Deploy ผ่าน `$ sudo docker stack deploy......`
+3. ทดสอบใช้งาน
+---
+#### 1. Clone source code จาก Github
+Clone source code ด้วยคำสั่ง
+```
+$ sudo git clone https://github.com/beestorage/beestorage-swarm.git /mnt/
+```
+---
+#### 2. สั่ง Deploy ผ่าน `$ sudo docker stack deploy......`
+การ deploy beestorage จำเป็นต้องใช้ Swarm overlay network 2 ตัวคือ  
+* thumborapi  
+  เพิ่มโดยใช้คำสั่ง ```
+  $ sudo docker network create --attachable -d overlay thumborapi
+  ```
+* mongoIMG  
+เพิ่มโดยใช้คำสั่ง ```
+$ sudo docker network create --attachable -d overlay mongoIMG
+```
 
-
-
-
-
-
-
-
-
+#### Deploy ระบบลง Docker Swarm ด้วยคำสั่ง
+#### `$ sudo docker stack deploy -c /mnt/`
 
 [thumbor-url]: https://thumbor.readthedocs.io
 [thumbor-filter-url]: https://thumbor.readthedocs.io/en/latest/filters.html
