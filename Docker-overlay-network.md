@@ -1,11 +1,13 @@
-# Docker swarm overlay network
+# Docker overlay network
 
 Overlay network ของตัว swarm มีหน้าที่ในการสร้างโครงข่าย network การติดต่อระหว่าง crointrainer ในกลุ่มเข้าด้วยกันแบบอัตโนมัต แม้ว่า crointrainer นั้นจะทำงานอยู่กันคนละ เครื่อง หรือ ตั้งอยู่คนละที่กัน แต่หากเชื่อมต่อกันด้วย swarm แล้ว เวลาเราประกาศ overlay network เพียงบรรทัดเดียวก็สามารถที่จะให้เครื่องทั้งหมด เห็นเสมือนอยู่ใน network เดียวกันได้
 
 โดยในตัวอย่างนี้ เราจะลองสร้าง overlay network ทั้งหมด 2 ตัวคือ
 * thumborapi
-* mongoIMG
+* mongoIMG  
 
+---
+#### สร้าง Overlay network.
 เราสามารถตรวจสอบ โครงข่าย network ของ docker โดยใช้คำสั่งที่เครื่อง manage node ตามด้านล่าง
 ```
 $ sudo docker network ls
