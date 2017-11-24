@@ -1,8 +1,4 @@
-#
-การติดตั้ง Docker Swarm Ubuntu
-
----
-
+# การติดตั้ง Docker Ubuntu
 ### การติดตั้งจะทำเป็นลำดับดังนี้
 
 1. การ Set up repository.
