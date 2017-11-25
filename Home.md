@@ -75,6 +75,12 @@ jticxshfdu3o        mongoimg_shard1n1   replicated          1/1                 
 7d8vpsjkal61        thumapi_nginx       replicated          1/1                 nginx:latest                        *:8123->80/tcp
 gayzp6np1kha        thumapi_thumbor1    replicated          2/2                 lionants02/thumbormongodocker:1.3   *:8000->8000/tcp
 ```
+---
+#### ตั้งค่าการกระจายตัวของข้อมูล mongo db
+ในตอนนี้เราก็สามารถใช้งานได้แล้ว แต่ระบบยังไม่สามารถ สเกลได้ครับ ถ้าเกิดจะลง production จริง แนะนำให้ทำส่วน[**การกระจายข้อมูลต่อ(Shard)**][mongo-shard-url] ต่อ
+
+
+
 
 [thumbor-url]: https://thumbor.readthedocs.io
 [thumbor-filter-url]: https://thumbor.readthedocs.io/en/latest/filters.html
