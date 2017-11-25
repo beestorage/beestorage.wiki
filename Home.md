@@ -77,9 +77,9 @@ gayzp6np1kha        thumapi_thumbor1    replicated          2/2                 
 ```
 ---
 #### ตั้งค่าการกระจายตัวของข้อมูล mongo db
-ในตอนนี้เราก็สามารถใช้งานได้แล้ว แต่ระบบยังไม่สามารถ สเกลได้ครับ ถ้าเกิดจะลง production จริง แนะนำให้ทำส่วน[**การกระจายข้อมูลต่อ(Shard)**][mongo-shard-url] ต่อ
-
-
+ต่อมาเราจะมาตั้งค่าให้ mongo กันครับ จะมี 2 ส่วนคือ
+1. ตั้งค่า configdb
+2. ทำให้ mongo สเกลได้ครับ หรือก็คือกระบวนการ[**การกระจายข้อมูลต่อ(Shard)**][mongo-shard-url]
 
 
 [thumbor-url]: https://thumbor.readthedocs.io
