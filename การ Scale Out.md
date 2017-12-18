@@ -1,0 +1,101 @@
+# การ Scale เพิ่มเครื่อง เพิ่มความจุ เพิ่มความเร็ว  
+#### การ scale out หน่วยเก็บข้อมูล สำหรับเพิ่มความจุ พร้อมทั้งยังสามารถเพิ่มประสิทธิภาพหรือ ความเร็วในการเข้าถึงข้อมูลไปพร้อมกัน เราจะแบ่ง ขั้นตอนออกเป็นข้อๆ ดังนี้
+**1. การเพิ่ม node ใหม่เข้าระบบ BeeStorage**  
+**2. การ update ไฟล์ beestorage.yml**  
+**3. การ config node ใหม่**  
+**4. การเชื่อม node ใหม่ให้กระจายการเก็บข้อมูล**
+
+>>**โจทย์ หัวหน้าได้ขอซื้อเครื่องใหม่มา เพราะระบบเก่า เริ่มช้า ความจุใกล้เต็ม โดยเครื่องที่ให้มานั้นได้ทำการกำหนด hostname มาเรียบร้อยแล้ว ชื่อว่า `new_node` และได้ทำการเชื่อมต่อให้อยู่ระบบ Network เดียวกันกับ BeeStorage แล้ว โดยหัวหน้าสั่งมาว่า
+"ให้เอาเครื่อง ที่มาใหม่ เพิ่มเข้าไปในระบบ BeeStorage ให้ความจุเพิ่มขึ้น"**
+
+---
+### 1. การเพิ่ม node ใหม่เข้าระบบ BeeStorage
+
+**สำหรับการเพิ่ม node ใหม่เข้าระบบเราจำเป็นต้องใช้คำสั่ง `$ sudo docker swarm join ...` ที่ได้จาการ `$ sudo docker swarm init` ที่เครื่อง frontend หากจำไม่ได้เราสามารถเรียกดูคำสั่งสำหรับการ join ได้โดยใช้คำสั่ง `$ sudo docker swarm join-token worker ` ที่เครื่อง frontend**
+
+```shell
+$ sudo docker swarm join-token worker
+```
+```shell
+$ sudo docker swarm join-token worker
+To add a worker to this swarm, run the following command:
+
+    docker swarm join --token SWMTKN-1-4o2nlv5aq8fqkr4fv0w1znz8ykivukyi173xeuu8medzya3j0z-0u7e64mjlb67qup7oie7eb1q5 11.0.0.164:2377
+
+```
+**นำบรรทัดคำสั่ง `sudo docker swarm join --token ...` มาสั่งการทำงานที่เครื่องที่จะเป็น node ใหม่**
+
+```shell
+$ sudo docker swarm join --token SWMTKN-1-4o2nlv5aq8fqkr4fv0w1znz8ykivukyi173xeuu8medzya3j0z-0u7e64mjlb67qup7oie7eb1q5 11.0.0.164:2377
+```
+```shell
+new_node>$ sudo docker swarm join --token SWMTKN-1-4o2nlv5aq8fqkr4fv0w1znz8ykivukyi173xeuu8medzya3j0z-0u7e64mjlb67qup7oie7eb1q5 11.0.0.164:2377
+This node joined a swarm as a worker.
+```
+
+**เพิ่ม Role ให้กับ new_node ให้ทำที่เครื่อง frontend**
+
+```shell
+$ sudo docker node update --label-add mongo.role=data2 new_node
+```
+
+---
+### 2. การ update ไฟล์ beestorage.yml
+
+
+2. เพิ่มเครื่องใหม่ใน compose-swarm-beestorage.yml ในส่วนท้ายของไฟล์
+  - เพิ่มส่วนท้ายไฟล์ตามนี้ ดูตัวอย่างไฟล์ที่แก้เสร็จแล้วได้ใน `example\scale_out\compose-swarm-beestorage.yml`
+
+  ```
+  datadb_r2s1:     #เปลี่ยนชื่อจาก datadb_r1s1 เป็น datadb_r2s1
+    image: mongo:3.4
+    volumes:
+      - /mnt/beestorage-swarm/database/db:/data/db database
+    command: mongod --noprealloc --replSet dataGroup2 --shardsvr --port 27020     #แก้ dataGroup1 เป็น dataGroup2
+    deploy:
+      mode: replicated
+      replicas: 1
+      placement:
+        constraints:
+          - node.labels.mongo.role == data2             #แก้ Role data1 เป็น data2
+  ```
+
+  - แล้ว deploy ซ้ำในชื่อ stack เดิมจะเป็นการ update swarm ด้วยคำสั่งด้านล่างนี้
+  ```
+  $ sudo docker stack deploy -c compose-swarm-beestorage.yml beestorage
+  ```
+3. config mongoDB ตัวใหม่
+  - ที่เครื่อง manager node เข้าไปที่ shell ของ beestorage_mongo_router ให้ใช้ `sudo docker ps` ดู Name ก่อนโดยจะขึ้นต้นด้วย beestorage_mongo_router
+  ```
+  $ sudo docker exec -it beestorage_mongo_router.1.5li4j9iytbc6qypv63y04j3x1 mongo --host datadb_r2s1 --port 27020
+  ```
+
+  - คัดลอกข้อมูลตามนี้ลงไป
+  ```
+  rs.initiate(
+  {
+    "_id": "dataGroup2",
+    "members": [
+      {
+        "_id": 0,
+        "host": "datadb_r2s1:27020",
+        "priority": 100
+      }
+    ]
+  }
+  )
+  ```
+  กด Enter จะขึ้นว่า OK  
+  และ ตามด้วย `exit` ออกจาก shell
+
+4. บอก mongo router ว่ามีเครื่องใหม่มาแล้วนะ ที่เครื่อง manager node เข้าไปที่ shell ของ beestorage_mongo_router ให้ใช้ `sudo docker ps` ดู
+  ```
+  $ sudo docker exec -it beestorage_mongo_router.1.5li4j9iytbc6qypv63y04j3x1 mongo --host mongo_router --port 27081
+  ```
+  ใส่คำสั่งตามนี้ลงไป
+  ```
+  mongo> use picture
+  mongo> sh.addShard( "dataGroup2/datadb_r2s1:27020")
+  ```
+  กด Enter จะขึ้นว่า OK  
+  และ ตามด้วย `exit` ออกจาก shell เสร็จสิ้น้
