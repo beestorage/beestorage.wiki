@@ -17,6 +17,17 @@
 ---
 
 
-[easy-install]: https://github.com/beestorage/beestorage-swarm/wiki/1_%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%95%E0%B8%B4%E0%B8%94%E0%B8%95%E0%B8%B1%E0%B9%89%E0%B8%87
+[postman-url]: https://www.getpostman.com/
+[thumbor-url]: https://thumbor.readthedocs.io
+[thumbor-filter-url]: https://thumbor.readthedocs.io/en/latest/filters.html
+[thumbor-library-url]: https://thumbor.readthedocs.io/en/latest/libraries.html?highlight=library
+[mongo-gridfs-url]: https://docs.mongodb.com/manual/core/gridfs/#when-to-use-gridfs
+[mongo-url]: https://www.mongodb.com/
+[mongo-shard-url]: https://docs.mongodb.com/manual/sharding/
+[nginx-url]: https://www.nginx.com/
+[docker-install-url]: https://docs.docker.com/engine/installation/
+[docker-swarm-url]: https://docs.docker.com/engine/swarm/swarm-tutorial/
+[docker-machine-url]: https://docs.docker.com/machine/get-started/#create-a-machine
+[wiki-url]: https://github.com/beestorage/beestorage/wiki
 
-[home-deep-url]: https://github.com/beestorage/beestorage-swarm/wiki/%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%95%E0%B8%B4%E0%B8%94%E0%B8%95%E0%B8%B1%E0%B9%89%E0%B8%87-Full
+[mongo-label-add-url]: https://docs.docker.com/engine/swarm/manage-nodes/#add-or-remove-label-metadata
