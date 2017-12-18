@@ -3,7 +3,7 @@
 **1. การเพิ่ม node ใหม่เข้าระบบ BeeStorage**  
 **2. การ update ไฟล์ beestorage.yml**  
 **3. การ config node ใหม่**  
-**4. การเชื่อม node ใหม่ให้กระจายการเก็บข้อมูล**
+**4. การทำให้ node ใหม่ให้ช่วยกันเก็บข้อมูล**
 
 >>**โจทย์ หัวหน้าได้ขอซื้อเครื่องใหม่มา เพราะระบบเก่า เริ่มช้า ความจุใกล้เต็ม โดยเครื่องที่ให้มานั้นได้ทำการกำหนด hostname มาเรียบร้อยแล้ว ชื่อว่า `new_node` และได้ทำการเชื่อมต่อให้อยู่ระบบ Network เดียวกันกับ BeeStorage แล้ว โดยหัวหน้าสั่งมาว่า
 "ให้เอาเครื่อง ที่มาใหม่ เพิ่มเข้าไปในระบบ BeeStorage ให้ความจุเพิ่มขึ้น"**
@@ -41,16 +41,16 @@ $ sudo docker node update --label-add mongo.role=data2 new_node
 
 ---
 ### 2. การ update ไฟล์ beestorage.yml
+ให้เปิดไฟล์ beestorage.yml ขึ้นมาด้วย text editer แล้วแต่สะดวก  
+text editer คือ โปรแกรมที่ใช้แก้ไขไฟล์ที่เป็นข้อความ
 
-
-2. เพิ่มเครื่องใหม่ใน compose-swarm-beestorage.yml ในส่วนท้ายของไฟล์
   - เพิ่มส่วนท้ายไฟล์ตามนี้ ดูตัวอย่างไฟล์ที่แก้เสร็จแล้วได้ใน `example\scale_out\compose-swarm-beestorage.yml`
 
-  ```
+  ```yml
   datadb_r2s1:     #เปลี่ยนชื่อจาก datadb_r1s1 เป็น datadb_r2s1
     image: mongo:3.4
     volumes:
-      - /mnt/beestorage-swarm/database/db:/data/db database
+      - /srv/beestorage-swarm/database/db:/data/db
     command: mongod --noprealloc --replSet dataGroup2 --shardsvr --port 27020     #แก้ dataGroup1 เป็น dataGroup2
     deploy:
       mode: replicated
@@ -61,17 +61,19 @@ $ sudo docker node update --label-add mongo.role=data2 new_node
   ```
 
   - แล้ว deploy ซ้ำในชื่อ stack เดิมจะเป็นการ update swarm ด้วยคำสั่งด้านล่างนี้
+  ```shell
+  $ sudo docker stack deploy -c beestorage.yml beestorage
   ```
-  $ sudo docker stack deploy -c compose-swarm-beestorage.yml beestorage
-  ```
-3. config mongoDB ตัวใหม่
-  - ที่เครื่อง manager node เข้าไปที่ shell ของ beestorage_mongo_router ให้ใช้ `sudo docker ps` ดู Name ก่อนโดยจะขึ้นต้นด้วย beestorage_mongo_router
-  ```
+  ---
+### 3. การ config node ใหม
+ที่เครื่อง frontend เข้าไปที่ shell ของ beestorage_mongo_router ให้ใช้ `sudo docker ps` ดู Name ก่อนโดยจะขึ้นต้นด้วย beestorage_mongo_router
+
+  ```shell
   $ sudo docker exec -it beestorage_mongo_router.1.5li4j9iytbc6qypv63y04j3x1 mongo --host datadb_r2s1 --port 27020
   ```
+หลังเชื่อมต่อเข้า shell ของ mongo_router แล้ว ให้ใส่คำสั่งด้านล่างลงไป เพื่อกำหนดค่าให้กับ node ใหม่
 
-  - คัดลอกข้อมูลตามนี้ลงไป
-  ```
+  ```json
   rs.initiate(
   {
     "_id": "dataGroup2",
@@ -88,7 +90,10 @@ $ sudo docker node update --label-add mongo.role=data2 new_node
   กด Enter จะขึ้นว่า OK  
   และ ตามด้วย `exit` ออกจาก shell
 
-4. บอก mongo router ว่ามีเครื่องใหม่มาแล้วนะ ที่เครื่อง manager node เข้าไปที่ shell ของ beestorage_mongo_router ให้ใช้ `sudo docker ps` ดู
+---
+### 4. การทำให้ node ใหม่ให้ช่วยกันเก็บข้อมูล
+ที่เครื่อง frontend เข้าไปที่ shell ของ beestorage_mongo_router ให้ใช้ `sudo docker ps` ดู Name ก่อน เหมือนข้อ 3
+
   ```
   $ sudo docker exec -it beestorage_mongo_router.1.5li4j9iytbc6qypv63y04j3x1 mongo --host mongo_router --port 27081
   ```
