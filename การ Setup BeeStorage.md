@@ -137,7 +137,7 @@ ubuntu_org1>$ sudo docker stack deploy -c compose-swarm-beestorage.yml beestorag
   2017-12-07 11:40:11 (69.0 MB/s) - ‘testdownload.jpg’ saved [265284/265284]
   ```
 
-## [การใช้งานด้วย Library][thumbor-library-url]
+## [ศึกษาการใช้งาน Library ภาษาต่างๆ จากเอกสารของ thumbor][thumbor-library-url]
 
 ---
 ### การ Scale เพิ่มเครื่อง เพิ่มความจุ เพิ่มความเร็ว  
