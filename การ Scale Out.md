@@ -1,15 +1,46 @@
 # การ Scale เพิ่มเครื่อง เพิ่มความจุ เพิ่มความเร็ว  
 #### การ scale out หน่วยเก็บข้อมูล สำหรับเพิ่มความจุ พร้อมทั้งยังสามารถเพิ่มประสิทธิภาพหรือ ความเร็วในการเข้าถึงข้อมูลไปพร้อมกัน เราจะแบ่ง ขั้นตอนออกเป็นข้อๆ ดังนี้
-**1. การเพิ่ม node ใหม่เข้าระบบ BeeStorage**  
-**2. การ update ไฟล์ beestorage.yml**  
-**3. การ config node ใหม่**  
-**4. การทำให้ node ใหม่ให้ช่วยกันเก็บข้อมูล**
+**1. Clone sorce code จาก github**
+**2. การเพิ่ม node ใหม่เข้าระบบ BeeStorage**  
+**3. การ update ไฟล์ beestorage.yml**  
+**4. การ config node ใหม่**  
+**5. การทำให้ node ใหม่ให้ช่วยกันเก็บข้อมูล**
 
 >>**โจทย์ หัวหน้าได้ขอซื้อเครื่องใหม่มา เพราะระบบเก่า เริ่มช้า ความจุใกล้เต็ม โดยเครื่องที่ให้มานั้นได้ทำการกำหนด hostname มาเรียบร้อยแล้ว ชื่อว่า `new_node` และได้ทำการเชื่อมต่อให้อยู่ระบบ Network เดียวกันกับ BeeStorage แล้ว โดยหัวหน้าสั่งมาว่า
 "ให้เอาเครื่อง ที่มาใหม่ เพิ่มเข้าไปในระบบ BeeStorage ให้ความจุเพิ่มขึ้น"**
 
 ---
-### 1. การเพิ่ม node ใหม่เข้าระบบ BeeStorage
+
+### 1. Clone sorce code จาก github
+#### ทุกเครื่องที่จะทำงานในระบบ BeeStorage จำเป็นต้อง setup ระบบก่อน โดยทำการ clone sorce code จาก github และสั่งการทำงานของ setup_env.sh
+ให้ใช้คำสั่ง
+```shell
+$ sudo git clone https://github.com/beestorage/beestorage-swarm.git /srv/beestorage-swarm/
+```
+
+```shell
+$ sudo git clone https://github.com/beestorage/beestorage-swarm.git /srv/beestorage-swarm/
+Cloning into '/srv/beestorage-swarm'...
+remote: Counting objects: 660, done.
+remote: Compressing objects: 100% (111/111), done.
+remote: Total 660 (delta 90), reused 106 (delta 46), pack-reused 500
+Receiving objects: 100% (660/660), 185.03 KiB | 0 bytes/s, done.
+Resolving deltas: 100% (388/388), done.
+Checking connectivity... done.
+
+```
+และใช้คำสั่ง
+```shell
+$ sudo sh /beestorage/setup_env.sh
+```
+```shell
+$ sudo sh /beestorage/setup_env.sh
+Create directory envalopment....
+Finish create directory envalopment....
+```
+
+---
+### 2. การเพิ่ม node ใหม่เข้าระบบ BeeStorage
 
 **สำหรับการเพิ่ม node ใหม่เข้าระบบเราจำเป็นต้องใช้คำสั่ง `$ sudo docker swarm join ...` ที่ได้จาการ `$ sudo docker swarm init` ที่เครื่อง frontend หากจำไม่ได้เราสามารถเรียกดูคำสั่งสำหรับการ join ได้โดยใช้คำสั่ง `$ sudo docker swarm join-token worker ` ที่เครื่อง frontend**
 
@@ -40,7 +71,7 @@ $ sudo docker node update --label-add mongo.role=data2 new_node
 ```
 
 ---
-### 2. การ update ไฟล์ beestorage.yml
+### 3. การ update ไฟล์ beestorage.yml
 ให้เปิดไฟล์ beestorage.yml ขึ้นมาด้วย text editer แล้วแต่สะดวก  
 text editer คือ โปรแกรมที่ใช้แก้ไขไฟล์ที่เป็นข้อความ
 
@@ -65,7 +96,7 @@ text editer คือ โปรแกรมที่ใช้แก้ไขไ�
   $ sudo docker stack deploy -c beestorage.yml beestorage
   ```
   ---
-### 3. การ config node ใหม
+### 4. การ config node ใหม
 ที่เครื่อง frontend เข้าไปที่ shell ของ beestorage_mongo_router ให้ใช้ `sudo docker ps` ดู Name ก่อนโดยจะขึ้นต้นด้วย beestorage_mongo_router
 
   ```shell
@@ -91,7 +122,7 @@ text editer คือ โปรแกรมที่ใช้แก้ไขไ�
   และ ตามด้วย `exit` ออกจาก shell
 
 ---
-### 4. การทำให้ node ใหม่ให้ช่วยกันเก็บข้อมูล
+### 5. การทำให้ node ใหม่ให้ช่วยกันเก็บข้อมูล
 ที่เครื่อง frontend เข้าไปที่ shell ของ beestorage_mongo_router ให้ใช้ `sudo docker ps` ดู Name ก่อน เหมือนข้อ 3
 
   ```
