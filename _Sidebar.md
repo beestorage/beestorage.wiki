@@ -1,8 +1,10 @@
 ![BeeStorage](https://avatars3.githubusercontent.com/u/33862192?s=200&v=4)
 #### สารบัญ
-- [การติดตั้ง][beestorage-install]
+- [**หน้าแรก**][home]
+- [**การ Setup BeeStorage**][beestorage-install]
+- [**การ Scale out เพิ่มความจุ**][scale-out]
 
 
-
-
-[beestorage-install]: https://github.com/beestorage/beestorage-swarm/wiki/1_%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%95%E0%B8%B4%E0%B8%94%E0%B8%95%E0%B8%B1%E0%B9%89%E0%B8%87
+[home]: https://github.com/beestorage/beestorage/wiki
+[beestorage-install]: https://github.com/beestorage/beestorage/wiki/%E0%B8%81%E0%B8%B2%E0%B8%A3-Setup-BeeStorage
+[scale-out]: https://github.com/beestorage/beestorage/wiki/%E0%B8%81%E0%B8%B2%E0%B8%A3-Scale-Out
