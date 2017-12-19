@@ -1,56 +1,43 @@
-### การติดตั้งแบ่งเป็นข้อๆ ตามลำดับดังนี้
-1. Clone sorce code จาก github
+## การติดตั้งระบบทั้งหมด
+1. Clone sorce code จาก **github**
 2. กำหนดสภาวะแวดล้อมของระบบ
-3. ติดตั้ง BeeStorage
-4. การใช้งาน BeeStorage
+3. ติดตั้ง **BeeStorage**
+4. การใช้งาน **BeeStorage**
 
-> **โจทย์ ให้ทำการติดตั้ง BeeStorage ลงในเครื่อง 2 เครื่อง โดยให้เครื่อง ubuntu_org1 เป็น เครื่อง api และ coreosex3 ให้เป็นตัวเก็บข้อมูล**
->> **โดยที่มีการกำหนดค่า hostname และกำหนดค่า network มาให้อยู่ในวงเดียวกันเรียบร้อยแล้ว**
+โจทย์การติดตั้ง ให้ทำการติดตั้ง BeeStorage ลงในเครื่อง 2 เครื่อง โดยให้เครื่อง `ubuntu_org1` เป็น เครื่อง api และ `coreosex3` ให้เป็นตัวเก็บข้อมูล
+ **โดยที่มีการกำหนดค่า hostname และกำหนดค่า network มาให้อยู่ในวงเดียวกันเรียบร้อยแล้ว**
 
-
-
-### 1. Clone sorce code จาก github
-#### ทุกเครื่องที่จะทำงานในระบบ BeeStorage จำเป็นต้อง setup ระบบก่อน โดยทำการ clone sorce code จาก github และสั่งการทำงานของ setup_env.sh
-ให้ใช้คำสั่ง
+> BeeStorage สามารถทดสอบ การทำงานโดยใช้เพียงเครื่องเดียวได้ โดยใช้ docker-compose
 ```shell
-$ sudo git clone https://github.com/beestorage/beestorage-swarm.git /srv/beestorage-swarm/
+$ docker-compose -f beestorage-local.yml up
 ```
 
+### 1. Clone sorce code จาก github
+ทุกเครื่องที่จะทำงานในระบบ BeeStorage จำเป็นต้อง setup ระบบก่อน โดยทำการ clone sorce code จาก github และสั่งการทำงานของ setup_env.sh
+ให้ใช้คำสั่ง
+
 ```shell
 $ sudo git clone https://github.com/beestorage/beestorage-swarm.git /srv/beestorage-swarm/
-Cloning into '/srv/beestorage-swarm'...
-remote: Counting objects: 660, done.
-remote: Compressing objects: 100% (111/111), done.
-remote: Total 660 (delta 90), reused 106 (delta 46), pack-reused 500
-Receiving objects: 100% (660/660), 185.03 KiB | 0 bytes/s, done.
-Resolving deltas: 100% (388/388), done.
-Checking connectivity... done.
-
 ```
 และใช้คำสั่ง
 ```shell
 $ sudo sh /beestorage/setup_env.sh
 ```
+
+
+### 2. กำหนดสภาวะแวดล้อมของระบบ  
+ 2.1 การตั้งค่า swarm  
+ 2.2 การแป๊ะชื่ออ้างอิง หรือ label ให้กับ swarm node
+
+#### 2.1 การตั้งค่า swarm
+
+ที่เครื่อง **`ubuntu_org1`** ให้ใช้คำสั่ง
+
 ```shell
-$ sudo sh /beestorage/setup_env.sh
-Create directory envalopment....
-Finish create directory envalopment....
+`ubuntu_org1`>$ sudo docker swarm init
 ```
-
-
-### 2. กำหนดสภาวะแวดล้อมของระบบ เราจะแบ่งการตั้งค่า ออกเป็นข้อๆ ดังนี้  
- **2.1 การตั้งค่า swarm**  
- **2.2 การแป๊ะชื่ออ้างอิง หรือ label ให้กับ swarm node**
-
-
-
-### 2.1 การตั้งค่า swarm
-
-
-#### ที่เครื่อง **ubuntu_org1** ให้ใช้คำสั่ง `$ sudo docker swarm init`
-
+Output > แต่ละเครื่อง จะได้ไม่เหมือนกัน เราจะใช้คำสั่ง docker swarm join ที่ระบบสร้างขึ้นมาให้เพื่อเป็นกุญแจสำหรับการเพิ่ม node ใหม่
 ```shell
-ubuntu_org1>$ sudo docker swarm init
 
 Swarm initialized: current node (ki9g3q6ibepqruvno33losn9s) is now a manager.
 
@@ -61,22 +48,22 @@ To add a worker to this swarm, run the following command:
 To add a manager to this swarm, run 'docker swarm join-token manager' and follow the instructions.                 
 ```
 
-#### ให้ copy คำสั่งที่ใช้สำหรับการเชื่อมต่อ มาใส่ที่เครื่อง coreosex3
+ให้ copy คำสั่งที่ใช้สำหรับการเชื่อมต่อ จากคำสั่งด้านบน มาใส่ที่เครื่อง `coreosex3`
 
 ```shell
-coreosex3>$ sudo docker swarm join --token SWMTKN-1-4o2nlv5aq8fqkr4fv0w1znz8ykivukyi173xeuu8medzya3j0z-0u7e64mjlb67qup7oie7eb1q5 11.0.0.164:2377
+`coreosex3`>$ sudo docker swarm join --token SWMTKN-1-4o2nlv5aq8fqkr4fv0w1znz8ykivukyi173xeuu8medzya3j0z-0u7e64mjlb67qup7oie7eb1q5 11.0.0.164:2377
 This node joined a swarm as a worker.
 
 ```
 
 
-### 2.2 การแป๊ะ label ให้ทำที่เครื่อง ubuntu_org1
+#### 2.2 การแป๊ะ label ให้ทำที่เครื่อง `ubuntu_org1`
 > ชื่อที่กำหนดเป็นการอ้างถึงโดย docker มีเพื่อให้ง่ายต่อการ ตั้งค่าระบบ
 
 |  hostname     | ให้ใช้ชื่อ     | คำอธิบาย |
 |:---:|:---:|:---|
-| ubuntu_org1       | **frontend**       | **Swarm manager node ทำงานเป็น BeeStorage ** |
-| coreosex3   |  **data1** | **Swarm worker node ทำงานเป็นเครื่อง Database** |
+| `ubuntu_org1`       | **frontend**       | **Swarm manager node ทำงานเป็น BeeStorage ** |
+| `coreosex3`   |  **data1** | **Swarm worker node ทำงานเป็นเครื่อง Database** |
 
 | Swarm node คืออะไร     | คำอธิบาย     |
 | :------------- | :------------- |
@@ -90,21 +77,21 @@ This node joined a swarm as a worker.
 | docker       | version 13.1 ขึ้นไป       |
 | git   | version ล่าสุด  |
 
-  - **การแป๊ะ label ในส่วนของ hostname ubuntu_org1 และ hostname coreosex3 ปรับเปลี่ยนตามชื่อเครื่องจริง นอกจากนั้นก๊อปแป๊ะได้เลย**
+  - **การแป๊ะ label ในส่วนของ hostname `ubuntu_org1` และ hostname `coreosex3` ปรับเปลี่ยนตามชื่อเครื่องจริง นอกจากนั้นก๊อปแป๊ะได้เลย**
 
   ```shell
-  ubuntu_org1>$ sudo docker node update --label-add mongo.role=frontend ubuntu_org1
-  ubuntu_org1>$ sudo docker node update --label-add mongo.role=data1 coreosex3
+  `ubuntu_org1`>$ sudo docker node update --label-add mongo.role=frontend `ubuntu_org1`
+  `ubuntu_org1`>$ sudo docker node update --label-add mongo.role=data1 `coreosex3`
   ```
 
 [**ศึกษาเพิ่มเติมจากเอกสารของ docker**][mongo-label-add-url]
 
 
 ### 3. ติดตั้ง BeeStorage
-**คำสั่ง Deploy จะสั่งการทำงานที่เครื่อง ubuntu_org1 ที่เป็น manager node ด้วคำสั่ง**
+คำสั่ง Deploy จะสั่งการทำงานที่เครื่อง `ubuntu_org1` ที่เป็น manager node ด้วคำสั่ง
 
 ```shell
-ubuntu_org1>$ sudo docker stack deploy -c compose-swarm-beestorage.yml beestorage
+`ubuntu_org1`>$ sudo docker stack deploy -c compose-swarm-beestorage.yml beestorage
 ```
 
 **สำหรับการใช้งานหลัง Deploy เสร็จต้องรอ 1 นาที โดย 1 นาทีนี้ระบบจะทำการตรวจสอบ database โดยอัตโนมัติ**
@@ -140,80 +127,8 @@ ubuntu_org1>$ sudo docker stack deploy -c compose-swarm-beestorage.yml beestorag
   2017-12-07 11:40:11 (69.0 MB/s) - ‘testdownload.jpg’ saved [265284/265284]
   ```
 
-## [ศึกษาการใช้งาน Library ภาษาต่างๆ จากเอกสารของ thumbor][thumbor-library-url]
+[**ศึกษาการใช้งาน Library ภาษาต่างๆ จากเอกสารของ thumbor**][thumbor-library-url]
 
-
-### การ Scale เพิ่มเครื่อง เพิ่มความจุ เพิ่มความเร็ว  
-บทความส่วนี้ จะดีมากถ้าผู้ใช้ เป็น docker อยู่แล้ว
-1. เพิ่ม worker node ใหม่ อย่าลืมแป๊ะ role ด้วยนะครับ ในที่นี้เราจะใช้ Role `data2`
-  - หลังจากเพิ่ม worker node ใหม่ทำการแป๊ะ Role ให้เรียบร้อย  ในที่นี้ใช้ชื่อว่า `data2`
-
-  ```shell
-  $ sudo docker node update --label-add mongo.role=data2 beedb2
-  ```
-2. เพิ่มเครื่องใหม่ใน compose-swarm-beestorage.yml ในส่วนท้ายของไฟล์
-  - เพิ่มส่วนท้ายไฟล์ตามนี้ ดูตัวอย่างไฟล์ที่แก้เสร็จแล้วได้ใน `example\scale_out\compose-swarm-beestorage.yml`
-
-  ```yml
-  datadb_r1s2:     #เปลี่ยนชื่อจาก datadb_r1s1 เป็น datadb_r1s2
-    image: mongo:3.4
-    volumes:
-      - /mnt/beestorage-swarm/database/db:/data/db database
-    command: mongod --noprealloc --replSet dataGroup2 --shardsvr --port 27020     #แก้ dataGroup1 เป็น dataGroup2
-    deploy:
-      mode: replicated
-      replicas: 1
-      placement:
-        constraints:
-          - node.labels.mongo.role == data2             #แก้ Role data1 เป็น data2
-  ```
-
-  - แล้ว deploy ซ้ำในชื่อ stack เดิมจะเป็นการ update swarm ด้วยคำสั่งด้านล่างนี้
-
-  ```shell
-  $ sudo docker stack deploy -c compose-swarm-beestorage.yml beestorage
-  ```
-3. config mongoDB ตัวใหม่
-  - ที่เครื่อง manager node เข้าไปที่ shell ของ beestorage_mongo_router ให้ใช้ `sudo docker ps` ดู Name ก่อนโดยจะขึ้นต้นด้วย beestorage_mongo_router
-
-  ```shell
-  $ sudo docker exec -it beestorage_mongo_router.1.5li4j9iytbc6qypv63y04j3x1 mongo --host datadb_r1s2 --port 27020
-  ```
-
-  - คัดลอกข้อมูลตามนี้ลงไป
-
-  ```json
-  rs.initiate(
-  {
-    "_id": "dataGroup2",
-    "members": [
-      {
-        "_id": 0,
-        "host": "datadb_r1s2:27020",
-        "priority": 100
-      }
-    ]
-  }
-  )
-  ```
-
-  กด Enter จะขึ้นว่า OK  
-  และ ตามด้วย `exit` ออกจาก shell
-4. บอก mongo router ว่ามีเครื่องใหม่มาแล้วนะ ที่เครื่อง manager node เข้าไปที่ shell ของ beestorage_mongo_router ให้ใช้ `sudo docker ps` ดู
-
-  ```shell
-  $ sudo docker exec -it beestorage_mongo_router.1.5li4j9iytbc6qypv63y04j3x1 mongo --host mongo_router --port 27081
-  ```
-
-  ใส่คำสั่งตามนี้ลงไป
-
-  ```shell
-  mongo> use picture
-  mongo> sh.addShard( "dataGroup2/datadb_r1s2:27020")
-  ```
-
-  กด Enter จะขึ้นว่า OK  
-  และ ตามด้วย `exit` ออกจาก shell เสร็จสิ้น
 
 
 [postman-url]: https://www.getpostman.com/
