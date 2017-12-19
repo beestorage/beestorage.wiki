@@ -5,19 +5,14 @@
 * **เซงไม่มี api ไม่มี Library พัฒนาเองทำเองทุกอย่าง**  
 * **Server เก็บภาพเต็มอีกแล้วซื้อ HDD เพิ่ม**  
 
-#### ปัญหาเหล่านี้จะหมดไปด้วย BeeStorage
-# BeeStorage ฝากรูป *ขจัดปัญหา*  
+>### ปัญหาเหล่านี้จะหมดไปด้วย BeeStorage
+>## BeeStorage ฝากรูป *ขจัดปัญหา*
+
 ### สร้างขึ้นมาเพื่อตอบโจทย์สำหรับ นักพัฒนา  
 - **BeeStorage** ได้เลือก **[thumbor][thumbor-url]** เป็น front end มีความสามารถในการ **[process filter][thumbor-filter-url]** ผ่านการเรียก function ใน **[URL][thumbor-filter-url]** ได้ในตัว และยังมี **[library support หลายภาษา][thumbor-library-url]**
 - ระบบการจัดเก็บไฟล์ หลังบ้านเป็น **[mongodb GridFS][mongo-gridfs-url]** ที่มีความสามารถเด่นเรื่องการ **สเกล** และความคง **ทนต่อระบบล่มได้สูง**
 สามารถ เพิ่มขนาดเพิ่มเครื่อง เวลาระบบโต ภายหลังได้
 - ระบบทั้งหมดอยู่บน **Docker Swarm** ติดตั้งจัดการได้ง่ายเพียงไม่กี่บรรทัด
-
----
-> BeeStorage สามารถทดสอบ การทำงานโดยใช้เพียงเครื่องเดียวได้ โดยใช้ docker-compose
-```shell
-$ docker-compose.exe -f beestorage-local.yml up
-```
 
 #### รูปแบบการใช้งานที่สะดวก
 **ตัวอย่างการใช้งานโดยกำหนดให้ BeeStorage ทำการ resize รูปภาพ เป็นขนาด 300x200**
@@ -26,9 +21,6 @@ $ docker-compose.exe -f beestorage-local.yml up
 http://BeeStorage-server/unsafe/300x200/smart/43f45345f3f2345432242343223fded
 ```
 
----
-
-[postman-url]: https://www.getpostman.com/
 [thumbor-url]: https://thumbor.readthedocs.io
 [thumbor-filter-url]: https://thumbor.readthedocs.io/en/latest/filters.html
 [thumbor-library-url]: https://thumbor.readthedocs.io/en/latest/libraries.html?highlight=library

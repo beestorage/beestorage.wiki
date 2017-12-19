@@ -1,13 +1,13 @@
 ### การติดตั้งแบ่งเป็นข้อๆ ตามลำดับดังนี้
-1. **Clone sorce code จาก github**
-2. **กำหนดสภาวะแวดล้อมของระบบ**
-3. **ติดตั้ง BeeStorage**
-4. **การใช้งาน BeeStorage**
+1. Clone sorce code จาก github
+2. กำหนดสภาวะแวดล้อมของระบบ
+3. ติดตั้ง BeeStorage
+4. การใช้งาน BeeStorage
 
 > **โจทย์ ให้ทำการติดตั้ง BeeStorage ลงในเครื่อง 2 เครื่อง โดยให้เครื่อง ubuntu_org1 เป็น เครื่อง api และ coreosex3 ให้เป็นตัวเก็บข้อมูล**
 >> **โดยที่มีการกำหนดค่า hostname และกำหนดค่า network มาให้อยู่ในวงเดียวกันเรียบร้อยแล้ว**
 
----
+
 
 ### 1. Clone sorce code จาก github
 #### ทุกเครื่องที่จะทำงานในระบบ BeeStorage จำเป็นต้อง setup ระบบก่อน โดยทำการ clone sorce code จาก github และสั่งการทำงานของ setup_env.sh
@@ -36,13 +36,13 @@ $ sudo sh /beestorage/setup_env.sh
 Create directory envalopment....
 Finish create directory envalopment....
 ```
----
+
 
 ### 2. กำหนดสภาวะแวดล้อมของระบบ เราจะแบ่งการตั้งค่า ออกเป็นข้อๆ ดังนี้  
  **2.1 การตั้งค่า swarm**  
  **2.2 การแป๊ะชื่ออ้างอิง หรือ label ให้กับ swarm node**
 
----
+
 
 ### 2.1 การตั้งค่า swarm
 
@@ -69,7 +69,7 @@ This node joined a swarm as a worker.
 
 ```
 
----
+
 ### 2.2 การแป๊ะ label ให้ทำที่เครื่อง ubuntu_org1
 > ชื่อที่กำหนดเป็นการอ้างถึงโดย docker มีเพื่อให้ง่ายต่อการ ตั้งค่าระบบ
 
@@ -99,7 +99,7 @@ This node joined a swarm as a worker.
 
 [**ศึกษาเพิ่มเติมจากเอกสารของ docker**][mongo-label-add-url]
 
----
+
 ### 3. ติดตั้ง BeeStorage
 **คำสั่ง Deploy จะสั่งการทำงานที่เครื่อง ubuntu_org1 ที่เป็น manager node ด้วคำสั่ง**
 
@@ -109,7 +109,7 @@ ubuntu_org1>$ sudo docker stack deploy -c compose-swarm-beestorage.yml beestorag
 
 **สำหรับการใช้งานหลัง Deploy เสร็จต้องรอ 1 นาที โดย 1 นาทีนี้ระบบจะทำการตรวจสอบ database โดยอัตโนมัติ**
 
----
+
 ### 4. การใช้งาน BeeStorage
 
 - ทดสอบ upload รูปผ่าน curl ด้วยคำสั่ง
@@ -142,7 +142,7 @@ ubuntu_org1>$ sudo docker stack deploy -c compose-swarm-beestorage.yml beestorag
 
 ## [ศึกษาการใช้งาน Library ภาษาต่างๆ จากเอกสารของ thumbor][thumbor-library-url]
 
----
+
 ### การ Scale เพิ่มเครื่อง เพิ่มความจุ เพิ่มความเร็ว  
 บทความส่วนี้ จะดีมากถ้าผู้ใช้ เป็น docker อยู่แล้ว
 1. เพิ่ม worker node ใหม่ อย่าลืมแป๊ะ role ด้วยนะครับ ในที่นี้เราจะใช้ Role `data2`
